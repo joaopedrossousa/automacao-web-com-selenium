@@ -13,10 +13,21 @@ navegador.get("https://www.hashtagtreinamentos.com/")
 navegador.maximize_window()
 
 # Selecionar um elemento da tela
-# Passar dois parametros; tipo do elemento
-botao = navegador.find_element("class name", "botao-verde")
+# Passar dois parametros; tipo do elemento, nome do elemento.
 
+"""
+botao = navegador.find_element("class name", "botao-verde")
 
 # Clicar em botão
 botao.click()
+"""
 
+# Selecionar uma lista de elementos, para casos de elementos que tenham classes compartilhadas
+lista_botoes = navegador.find_elements("class name", "header__titulo")
+
+# Percorre os botoes;
+for botao in lista_botoes:
+    # Passa como parametro para "clicar" a palavra "Assinatura";
+    if "Assinatura" in botao.text:
+        botao.click()
+        break
